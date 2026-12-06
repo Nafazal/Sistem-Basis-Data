@@ -48,7 +48,7 @@ CREATE TABLE layanan (
     id_layanan    CHAR(6)       NOT NULL,
     nama_layanan  VARCHAR(100)  NOT NULL,
     harga_dasar   DECIMAL(12,2) NOT NULL,
-    estimasi_jam  INT           NOT NULL DEFAULT 24,
+    satuan  INT  NOT NULL,
     CONSTRAINT pk_layanan PRIMARY KEY (id_layanan),
     CONSTRAINT ck_layanan_harga    CHECK (harga_dasar > 0),
     CONSTRAINT ck_layanan_estimasi CHECK (estimasi_jam > 0)
