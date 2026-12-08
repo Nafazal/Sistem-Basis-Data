@@ -451,14 +451,13 @@ ORDER BY total_tagihan DESC;
 -- Pelanggan tidak aktif lebih dari 30 hari (aqil)
 
 SELECT pl.id_pelanggan, pl.nama, pl.no_hp,
-       COUNT(p.id_pesanan)                                   AS total_pernah_order,
-       MAX(p.tanggal_masuk)                                  AS order_terakhir,
-       DATE '2026-12-06' - MAX(p.tanggal_masuk)::date        AS hari_tidak_aktif
+       COUNT(p.id_pesanan)                              AS total_pernah_order,
+       MAX(p.tanggal_masuk)                             AS order_terakhir,
+       DATE '2026-12-06' - MAX(p.tanggal_masuk)::date   AS hari_tidak_aktif
 FROM pelanggan pl
-LEFT JOIN pesanan p ON p.pelanggan_id_pelanggan = pl.id_pelanggan
+JOIN pesanan p ON p.pelanggan_id_pelanggan = pl.id_pelanggan
 GROUP BY pl.id_pelanggan, pl.nama, pl.no_hp
-HAVING MAX(p.tanggal_masuk) IS NULL
-    OR DATE '2026-12-06' - MAX(p.tanggal_masuk)::date > 30
+HAVING DATE '2026-12-06' - MAX(p.tanggal_masuk)::date > 30
 ORDER BY hari_tidak_aktif DESC;
 
 
